@@ -24,17 +24,15 @@
 43
 76")
 
-(defn find_n_largest [freq_map]
-  (take 3
-        (sort-by val > freq_map)))
-
 (defn part1 [_]
   ; (println (slurp "inputs/day1"))
-  ; use frequencies function
-  ; use thread (-> or ->>)
-  (println
-   (reduce *
-           (map key (find_n_largest (reduce
-                                     #(update %1 %2 (fnil inc 0))
-                                     (hash-map)
-                                     (map parse-double (str/split example #"\n"))))))))
+  (->> (str/split example #"\n")
+       (map parse-double)
+       (frequencies)
+       ; Could use frequencies function but want to experiment with the syntax
+       (reduce #(update %1 %2 (fnil inc 0)) (hash-map))
+       (sort-by val >)
+       (take 3)
+       (map key)
+       (reduce *)
+       (println)))
