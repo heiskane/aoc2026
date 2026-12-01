@@ -1,6 +1,6 @@
-(ns day1)
-
-(require '[clojure.string :as str])
+(ns day1
+  (:require [clojure.string :as str])
+  (:require [utils]))
 
 (def example "57
 57
@@ -25,7 +25,8 @@
 76")
 
 (defn part1 [_]
-  (->> (str/split (slurp "inputs/day1") #"\n")
+  (->> (slurp "inputs/day1")
+       (str/split-lines)
        (map parse-double)
        ; Could use frequencies function but want to experiment with the syntax
        ; (reduce #(update %1 %2 (fnil inc 0)) (hash-map))
@@ -33,16 +34,17 @@
        (sort-by val >)
        (take 3)
        (map key)
-       (reduce *)
-       (#(println (str (bigdec %1))))))
+       (apply *)
+       (utils/print-number)))
 
 (defn part2 [_]
-  (->> (str/split (slurp "inputs/day1") #"\n")
+  (->> (slurp "inputs/day1")
+       (str/split-lines)
        (map parse-double)
-       (reduce #(assoc %1 %2 (inc (get %1 %2 0))) (hash-map))
+       (frequencies)
        (sort-by val >)
        (reverse)
        (take 3)
        (map key)
-       (reduce *)
-       (#(println (.toPlainString (bigdec %1))))))
+       (apply *)
+       (utils/print-number)))
