@@ -25,8 +25,7 @@
 76")
 
 (defn part1 [_]
-  ; (println (slurp "inputs/day1"))
-  (->> (str/split example #"\n")
+  (->> (str/split (slurp "inputs/day1") #"\n")
        (map parse-double)
        ; Could use frequencies function but want to experiment with the syntax
        ; (reduce #(update %1 %2 (fnil inc 0)) (hash-map))
@@ -35,4 +34,15 @@
        (take 3)
        (map key)
        (reduce *)
-       (println)))
+       (#(println (str (bigdec %1))))))
+
+(defn part2 [_]
+  (->> (str/split (slurp "inputs/day1") #"\n")
+       (map parse-double)
+       (reduce #(assoc %1 %2 (inc (get %1 %2 0))) (hash-map))
+       (sort-by val >)
+       (reverse)
+       (take 3)
+       (map key)
+       (reduce *)
+       (#(println (.toPlainString (bigdec %1))))))
