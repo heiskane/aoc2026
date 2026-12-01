@@ -28,9 +28,9 @@
   ; (println (slurp "inputs/day1"))
   (->> (str/split example #"\n")
        (map parse-double)
-       (frequencies)
        ; Could use frequencies function but want to experiment with the syntax
-       (reduce #(update %1 %2 (fnil inc 0)) (hash-map))
+       ; (reduce #(update %1 %2 (fnil inc 0)) (hash-map))
+       (reduce #(assoc %1 %2 (inc (get %1 %2 0))) (hash-map))
        (sort-by val >)
        (take 3)
        (map key)
