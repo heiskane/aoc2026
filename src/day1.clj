@@ -33,10 +33,8 @@
   ; use frequencies function
   ; use thread (-> or ->>)
   (println
-   (let [freq_map
-         (reduce
-          #(update %1 %2 (fnil inc 0))
-          (hash-map)
-          (map parse-double (str/split example #"\n")))]
-     (reduce *
-             (map key (find_n_largest freq_map))))))
+   (reduce *
+           (map key (find_n_largest (reduce
+                                     #(update %1 %2 (fnil inc 0))
+                                     (hash-map)
+                                     (map parse-double (str/split example #"\n"))))))))
