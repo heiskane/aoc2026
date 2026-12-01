@@ -31,6 +31,7 @@
 (defn part1 [_]
   ; (println (slurp "inputs/day1"))
   ; use frequencies function
+  ; use thread (-> or ->>)
   (println
    (let [freq_map
          (reduce
