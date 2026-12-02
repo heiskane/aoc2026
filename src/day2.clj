@@ -2,17 +2,26 @@
   (:require
    [clojure.string :as str]))
 
-(def example "obbvb")
-(def thing (str/split "roygbv" #""))
+(def example "vvvvvv")
+(def waypoints (str/split "roygbv" #""))
 
-(defn travel [pos target]
-  (let [rel_pos (rem pos (count thing))
-        tar_pos (.indexOf thing target)]
+(defn distance [pos target]
+  (let [rel_pos (rem pos (count waypoints))
+        tar_pos (.indexOf waypoints target)]
     (if (> tar_pos rel_pos)
       (- tar_pos rel_pos)
-      (+ tar_pos (- (count thing) rel_pos)))))
+      (+ tar_pos (- (count waypoints) rel_pos)))))
+
+; TODO: handle with reduce instead
+(defn parse
+  ([targets] (parse 0 targets))
+  ([pos targets]
+   (if (empty? targets)
+     pos
+     (recur
+      (+ pos (distance pos (first targets)))
+      (rest targets)))))
 
 (defn part1 [_]
   (let [instructions (str/split example #"")]
-    (println (travel 0 "r"))
-    (println (map (partial travel 0) instructions))))
+    (println (parse instructions))))
