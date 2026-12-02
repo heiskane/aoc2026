@@ -31,9 +31,8 @@
   ([pos instructions]
    (if (empty? instructions)
      pos
-     (let [f (furthest pos instructions)
-           instructions (utils/vec-remove f instructions)]
-       (recur (+ pos (distance pos f)) instructions)))))
+     (let [f (furthest pos instructions)]
+       (recur (+ pos (distance pos f)) (utils/vec-remove f instructions))))))
 
 (defn part1 [_]
   (let [instructions (str/split (slurp "inputs/day2") #"")]
