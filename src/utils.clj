@@ -16,4 +16,6 @@
   (str/replace (slurp file) #"[\r\n]+$" ""))
 
 (defn get-grid [grid x y]
-  (nth (nth grid x) y))
+  (-> grid
+      (nth x)
+      (nth y)))
