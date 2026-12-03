@@ -14,3 +14,6 @@
 
 (defn read-input [file]
   (str/replace (slurp file) #"[\r\n]+$" ""))
+
+(defn get-grid [grid x y]
+  (nth (nth grid x) y))
