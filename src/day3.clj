@@ -17,17 +17,22 @@
         [(first br) (- (second br) 1)]
         [(- (first bl) 1) (second bl)]]))
 
-(defn get-rotations [x y grid size]
+(defn get-rotations [x y size]
   (let [tl [x y]
         tr [x (+ y size)]
         br [(+ x size) (+ y size)]
         bl [(+ x size) y]]
-    (println [(count grid) x y])
-    (println size)
-    (println [tl tr br bl])
-    (println (map #(utils/get-grid grid (first %1) (second %1)) [tl tr br bl]))
-    (println (utils/get-grid grid x y))
-    (println (rotate tl tr br bl))))
+    (reduce
+     (fn [acc _item] (conj acc (apply rotate (last acc))))
+     [[tl tr br bl]]
+     (range 1 (+ size 1)))
+    ; (println [(count grid) x y])
+    ; (println size)
+    ; (println [tl tr br bl])
+    ; (println (map #(utils/get-grid grid (first %1) (second %1)) [tl tr br bl]))
+    ; (println (utils/get-grid grid x y))
+    ; (println (map #(utils/get-grid grid (first %1) (second %1)) (rotate tl tr br bl)))
+    ))
 
 (defn is-square [x y grid size]
   (= (utils/get-grid grid x y)
@@ -63,5 +68,6 @@
          (println))))
 
 (defn part2 [_]
-  (let [grid (-> example (parse-input))]
-    (get-rotations 0 0 grid 4)))
+  (let [grid (-> example (parse-input))
+        rotations (get-rotations 0 0 4)]
+    (println (map #(str %1 "\n") rotations))))
