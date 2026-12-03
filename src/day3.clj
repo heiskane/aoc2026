@@ -2,30 +2,48 @@
   (:require [clojure.string :as str])
   (:require [utils]))
 
-(def example "#####
-#####
-#####
-#####
-#####")
+(def example ".#...
+....#
+.....
+#....
+...#.")
 
 (defn debug [x]
   (println x) x)
 
+(defn rotate [tl tr br bl]
+  (vec [[(first tl) (+ 1 (second tl))]
+        [(+ 1 (first tr)) (second tr)]
+        [(first br) (- (second br) 1)]
+        [(- (first bl) 1) (second bl)]]))
+
+(defn get-rotations [x y grid size]
+  (let [tl [x y]
+        tr [x (+ y size)]
+        br [(+ x size) (+ y size)]
+        bl [(+ x size) y]]
+    (println [(count grid) x y])
+    (println size)
+    (println [tl tr br bl])
+    (println (map #(utils/get-grid grid (first %1) (second %1)) [tl tr br bl]))
+    (println (utils/get-grid grid x y))
+    (println (rotate tl tr br bl))))
+
+(defn is-square [x y grid size]
+  (= (utils/get-grid grid x y)
+     (utils/get-grid grid x (+ y size))
+     (utils/get-grid grid (+ x size) (+ y size))
+     (utils/get-grid grid (+ x size) y)))
+
 (defn count-squares [x y grid]
   (if (or (not= "#" (utils/get-grid grid x y)) (= x (- 1 (count grid))) (= y (- 1 (count grid))))
     0 ; definitely no squares
-
-    (let [is-square #(= (utils/get-grid grid x y)
-                        (utils/get-grid grid x (+ y %1))
-                        (utils/get-grid grid (+ x %1) (+ y %1))
-                        (utils/get-grid grid (+ x %1) y))]
-      (->> (range 1 (min
-                      ; lets not overflow
-                     (- (count grid) x)
-                     (- (count grid) y)))
-           (map is-square)
-           (filter true?)
-           (count)))))
+    (->> (range 1 (min ; lets not overflow
+                   (- (count grid) x)
+                   (- (count grid) y)))
+         (map #(is-square x y grid %1))
+         (filter true?)
+         (count))))
 
 (defn parse-input [input]
   (->> input
@@ -41,11 +59,9 @@
 (defn part1 [_]
   (let [grid (-> (utils/read-input "inputs/day3") (parse-input))]
     (->> (grid-points grid)
-         ; (debug)
          (reduce (fn [acc, [x y]] (+ acc (count-squares x y grid))) 0)
          (println))))
 
-(defn testme [_]
+(defn part2 [_]
   (let [grid (-> example (parse-input))]
-    (println (grid-points grid))
-    (count-squares 5 5 grid)))
+    (get-rotations 0 0 grid 4)))
