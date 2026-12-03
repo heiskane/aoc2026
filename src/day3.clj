@@ -12,9 +12,6 @@
   (println x) x)
 
 (defn count-squares [x y grid]
-  ; (println ["count-squares" x y])
-  ; (println ["count-squares" (range 1 (- (count grid) x))])
-  ; (println [(count grid)])
   (if (or (not= "#" (utils/get-grid grid x y)) (= x (- 1 (count grid))) (= y (- 1 (count grid))))
     0 ; definitely no squares
 
@@ -22,9 +19,10 @@
                         (utils/get-grid grid x (+ y %1))
                         (utils/get-grid grid (+ x %1) (+ y %1))
                         (utils/get-grid grid (+ x %1) y))]
-      ; TODO: distance to edge might be different in different directions
-      (->> (range 1 (- (count grid) x))
-           ; (debug)
+      (->> (range 1 (min
+                      ; lets not overflow
+                     (- (count grid) x)
+                     (- (count grid) y)))
            (map is-square)
            (filter true?)
            (count)))))
@@ -41,7 +39,7 @@
     [x y]))
 
 (defn part1 [_]
-  (let [grid (-> example (parse-input))]
+  (let [grid (-> (utils/read-input "inputs/day3") (parse-input))]
     (->> (grid-points grid)
          ; (debug)
          (reduce (fn [acc, [x y]] (+ acc (count-squares x y grid))) 0)
