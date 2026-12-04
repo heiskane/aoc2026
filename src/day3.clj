@@ -18,6 +18,7 @@
         [(- (first bl) 1) (second bl)]]))
 
 (defn get-rotations [x y size]
+  ; (println ["get-rotations" x y size])
   (let [tl [x y]
         tr [x (+ y size)]
         br [(+ x size) (+ y size)]
@@ -67,8 +68,22 @@
          (reduce (fn [acc, [x y]] (+ acc (count-squares x y grid))) 0)
          (println))))
 
+(defn count-squares2 [x y grid]
+  (if (or (not= "#" (utils/get-grid grid x y)) (= x (- 1 (count grid))) (= y (- 1 (count grid))))
+    "no squares" ; definitely no squares
+    (->> (range 1 (min ; lets not overflow
+                   (- (count grid) x)
+                   (- (count grid) y)))
+         (map #(get-rotations x y %1))
+         (map
+          (fn [points]
+            (map
+             #(utils/get-grid grid (first %1) (second %1)) points))))))
+
 (defn part2 [_]
   (let [grid (-> example (parse-input))
-        rotations (get-rotations 0 0 4)
         points (grid-points grid)]
-    (println (map #(str %1 "\n") rotations))))
+    (doseq [[x y] points]
+      (println (count-squares2 x y grid)))))
+    ; (-> (map (fn [[x y]] (count-squares2 x y grid)) points)
+    ;     (println))))
