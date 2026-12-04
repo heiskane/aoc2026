@@ -25,7 +25,7 @@
     (reduce
      (fn [acc _item] (conj acc (apply rotate (last acc))))
      [[tl tr br bl]]
-     (range 1 (+ size 1)))
+     (range 1 size))
     ; (println [(count grid) x y])
     ; (println size)
     ; (println [tl tr br bl])
@@ -69,5 +69,6 @@
 
 (defn part2 [_]
   (let [grid (-> example (parse-input))
-        rotations (get-rotations 0 0 4)]
+        rotations (get-rotations 0 0 4)
+        points (grid-points grid)]
     (println (map #(str %1 "\n") rotations))))
