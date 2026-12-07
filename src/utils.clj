@@ -16,6 +16,7 @@
   (str/replace (slurp file) #"[\r\n]+$" ""))
 
 (defn get-grid [grid x y]
+  ; (println [x y])
   (-> grid
       (nth x)
       (nth y)))

@@ -70,15 +70,21 @@
 
 (defn count-squares2 [x y grid]
   (if (or (not= "#" (utils/get-grid grid x y)) (= x (- 1 (count grid))) (= y (- 1 (count grid))))
-    "no squares" ; definitely no squares
+    []; definitely no squares
     (->> (range 1 (min ; lets not overflow
                    (- (count grid) x)
                    (- (count grid) y)))
+         (debug)
          (map #(get-rotations x y %1))
+         (debug)
          (map
           (fn [points]
+            ; (println ["points" points])
             (map
-             #(utils/get-grid grid (first %1) (second %1)) points))))))
+             (fn [points2] (map #(utils/get-grid grid (first %1) (second %1)) points2))
+             ; #(println ["asdf" %1])
+             points)))
+         (vec))))
 
 (defn part2 [_]
   (let [grid (-> example (parse-input))
